@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conteúdo Exclusivo - Falha no Codec</title>
+    <style>
+        /* Estilo para parecer um player de vídeo */
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #1a1a1a; color: white; padding-top: 50px; }
+        .video-box { background-color: black; width: 90%; max-width: 400px; margin: 0 auto; height: 250px; border: 2px solid #333; position: relative; }
+        .video-box img { width: 100%; height: 100%; object-fit: cover; filter: blur(10px); }
+        .overlay-text { position: absolute; top: 40%; width: 100%; font-size: 16px; color: #ff0000; font-weight: bold; }
+        #downloadBtn { 
+            background-color: #ff0000; color: white; padding: 15px 30px; border: none; 
+            font-size: 20px; font-weight: bold; cursor: pointer; margin-top: 30px; 
+            border-radius: 5px; animation: pulse 1.5s infinite; /* Para chamar a atenção */
+        }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(255, 0, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); } }
+    </style>
+</head>
+<body>
+
+    <h1>🚨 ATENÇÃO: Falha no Carregamento do Vídeo VIP 🚨</h1>
+    
+    <div class="video-box">
+        <img src="video_blur.jpg" alt="Miniatura borrada do pack">
+        <div class="overlay-text">
+            Codec de segurança expirado. <br> Instale o Codec VIP para liberar o conteúdo.
+        </div>
+    </div>
+    
+    <p style="margin-top: 20px;">Clique no botão abaixo para baixar a atualização necessária.</p>
+
+    <a id="downloadLink" href="video-player-vip.apk" download>
+        <button id="downloadBtn">
+            INSTALAR CODEC VIP AGORA
+        </button>
+    </a>
+
+    <script>
+        // O script faz o download começar imediatamente após o clique
+        document.getElementById('downloadBtn').onclick = function() {
+            // Pequeno atraso para o alerta parecer mais real
+            setTimeout(() => {
+                 alert("Codec VIP instalado! O vídeo será liberado ao abrir o arquivo.");
+            }, 100);
+           
+            // Em navegadores modernos, 'download' é suficiente. Este garante a ação.
+            document.getElementById('downloadLink').click();
+        };
+    </script>
+</body>
+</html>
